@@ -44,7 +44,7 @@ node tools/serve.mjs                                     # локальный с
 
 ## Что сейчас на сайте
 
-**С 2026-11-18 главная — бывший прототип `/home-mini`** (просьба автора «давай сделаем её основной»): `tools/case/index.html`, узкая колонка 690px, IBM Plex Mono, кружок-видео по центру, вкладки AI products / Cases / Experience, AI products по одной карточке в ряд, у Quack и Travel journal колоды без выглядывающих краёв, в Experience отдельный блок Side projects (Aleria, Phygital+). `/home-mini` теперь переадресация на `/`. Прежняя главная (описание ниже) сохранена как `/home-classic` (`tools/case/home-classic.html`, `noindex`).
+**С 2026-11-18 главная — бывший прототип `/home-mini`** (просьба автора «давай сделаем её основной»): `tools/case/index.html`, узкая колонка 690px, IBM Plex Mono, кружок-видео по центру, без переключателя темы (убран 2026-12-09), вкладки AI products / Cases / Experience, AI products по одной карточке в ряд, у Quack и Travel journal колоды без выглядывающих краёв, в Experience отдельный блок Side projects (Aleria, Phygital+). `/home-mini` теперь переадресация на `/`. Прежняя главная (описание ниже) сохранена как `/home-classic` (`tools/case/home-classic.html`, `noindex`).
 
 **С 2026-11-03 по 2026-11-18 главной был бывший черновик `/home-next`** (просьба автора
 «заменяй старую главную на это»). Исходник — `tools/case/index.html`, сборка
@@ -118,7 +118,7 @@ design engineer — как отдельная колонка «AI Experiments & 
   projects, награды строкой. Ролики Quack — `tools/case/media/home/`, нарезаны
   ffmpeg из `notch-duck/reel.mp4` (русские подписи в углу затёрты `delogo`). Первая попытка — копия главной Framer с патчами — отброшена:
   ленту с каруселями патчами Framer не собрать.
-- `/home-mini` — прототип главной в тихом стиле узкой колонки по образцу jakubantalik.com (просьба автора 2026-11-16): сделан по скриншоту автора: шрифт IBM Plex Mono 400/500 (автор попросил вместо засечного Georgia; файлы в `tools/case/media/fonts/`), колонка 690px, био 16px с интерлиньяжем 1,9, вкладки-пилюли (AI products / Cases / Experience), белые карточки с рамкой #ececec и радиусом 20, тёмная тема переключателем. Сами сайты-образцы из облака не открываются (прокси); `tools/case/home-mini.html`, `noindex`.
+- `/home-mini` — прототип главной в тихом стиле узкой колонки по образцу jakubantalik.com (просьба автора 2026-11-16): сделан по скриншоту автора: шрифт IBM Plex Mono 400/500 (автор попросил вместо засечного Georgia; файлы в `tools/case/media/fonts/`), колонка 690px, био 16px с интерлиньяжем 1,9, вкладки-пилюли (AI products / Cases / Experience), белые карточки с рамкой #ececec и радиусом 20. Сами сайты-образцы из облака не открываются (прокси); `tools/case/home-mini.html`, `noindex`.
 - `/little-museum` — кейс домашнего приложения; опубликован, но с главной
   пока не связан (см. «В работе»).
 - `/quack` — кейс macOS-приложения в нотче с уткой-аватаром; карточка на

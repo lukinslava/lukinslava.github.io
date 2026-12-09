@@ -25,10 +25,6 @@
     --line: #ececec; --pill: #efefef; --tile: #f7f7f7;
     --col: 690px; --r: 20px;
   }
-  :root[data-theme="dark"] {
-    --bg: #111; --panel: #181818; --ink: #d6d6d6; --strong: #f2f2f2; --muted: #7d7d7d;
-    --line: #262626; --pill: #222; --tile: #1f1f1f;
-  }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: 0.008em; -webkit-font-smoothing: antialiased; transition: background .25s, color .25s; }
@@ -39,11 +35,8 @@
   .u:hover { text-decoration-color: currentColor; }
   .muted { color: var(--muted); }
 
-  .theme { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--pill); color: var(--strong); display: grid; place-items: center; cursor: pointer; }
-  .theme svg { width: 16px; height: 16px; }
   .page { max-width: calc(var(--col) + 48px); margin: 0 auto; padding: 0 24px 64px; }
   .top-inner { position: relative; display: flex; justify-content: space-between; align-items: center; max-width: calc(var(--col) + 48px); margin: 0 auto; padding: 20px 24px 0; }
-  @media (min-width: 960px) { .top-inner .theme { position: absolute; right: -60px; top: 16px; } }
 
   /* bio */
   .avatar { display: block; width: 144px; height: 144px; margin: 72px auto 0; border-radius: 50%; object-fit: cover; background: #e6e6e3; }
@@ -121,7 +114,6 @@
 <body>
 <div class="top-inner">
   <a class="name" href="/" style="color:var(--strong);text-decoration:none">Slava Lukin</a>
-  <button class="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg></button>
 </div>
 
 <main class="page">
@@ -269,14 +261,6 @@
       document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
     });
   }));
-
-  const root = document.documentElement;
-  try { if (localStorage.getItem("mini-theme") === "dark") root.dataset.theme = "dark"; } catch {}
-  document.querySelector(".theme").addEventListener("click", () => {
-    const dark = root.dataset.theme !== "dark";
-    if (dark) root.dataset.theme = "dark"; else delete root.dataset.theme;
-    try { localStorage.setItem("mini-theme", dark ? "dark" : "light"); } catch {}
-  });
 </script>
 </body>
 </html>
