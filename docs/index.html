@@ -252,14 +252,23 @@
     sync();
   }
 
+  // the open tab lives in the hash (#ai, #cases, #experience), so Back from a case
+  // and the case pages' "Cases" link land on the right tab
   const tabs = [...document.querySelectorAll(".tab")];
+  const HASH = { "p-ai": "ai", "p-cases": "cases", "p-exp": "experience" };
+  const show = (t) => tabs.forEach((x) => {
+    const on = x === t;
+    x.setAttribute("aria-selected", on);
+    document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+  });
+  const fromHash = () => tabs.find((x) => HASH[x.getAttribute("aria-controls")] === location.hash.slice(1));
   tabs.forEach((t) => t.addEventListener("click", () => {
-    tabs.forEach((x) => {
-      const on = x === t;
-      x.setAttribute("aria-selected", on);
-      document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
-    });
+    show(t);
+    history.replaceState(null, "", "#" + HASH[t.getAttribute("aria-controls")]);
   }));
+  const initial = fromHash();
+  if (initial) show(initial);
+  addEventListener("hashchange", () => { const t = fromHash(); if (t) show(t); });
 </script>
 </body>
 </html>
