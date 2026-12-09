@@ -1,4 +1,4 @@
-/* Case pages (Framer) in the homepage's style: IBM Plex Mono 400 only, quiet ink colours,
+/* Case pages (Framer) in the homepage's style: IBM Plex Mono 400 for headings (running text in Helvetica Neue), quiet ink colours,
    smaller sizes, orange left only on the Connect button. Overrides Framer's text variables. */
 @font-face { font-family: "IBM Plex Mono"; src: url("/assets/case/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
@@ -14,8 +14,14 @@ html body h1.framer-text, html body h2.framer-text, html body h2.framer-text spa
 html body h3.framer-text, html body h4.framer-text, html body h3.framer-text *, html body h4.framer-text * {
   font-size: 20px !important; line-height: 1.45 !important;
 }
+/* running text: a proportional face and a short measure, mono is too hard to read in long lines */
+html body p.framer-text, html body li.framer-text, html body li.framer-text p,
+html body p.framer-text *, html body li.framer-text * {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  letter-spacing: 0 !important;
+}
 html body p.framer-text, html body li.framer-text, html body li.framer-text p {
-  font-size: 16px !important; line-height: 1.75 !important;
+  font-size: 18px !important; line-height: 1.6 !important;
 }
 html body li.framer-text { margin-bottom: 6px; }
 /* orange headings and list markers -> ink; the homepage keeps orange for one accent only */
@@ -28,3 +34,5 @@ html body a[href="https://t.me/slavanotes"] .framer-text,
 html body a[href*="drive.google.com"] .framer-text { font-size: 14px !important; }
 .back-to-cases { font: 14px/24px "IBM Plex Mono", ui-monospace, monospace !important; }
 html body p.framer-text *, html body li.framer-text * { font-size: inherit !important; line-height: inherit !important; }
+/* one centred reading column, like the homepage */
+html body [data-framer-component-type="RichTextContainer"] { max-width: 720px !important; margin-left: auto !important; margin-right: auto !important; }
