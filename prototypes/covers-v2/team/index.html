@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1600, height=900" />
+    <title>2 → 5 — cover loop</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Plex"; src: url("assets/fonts/plex.woff2") format("woff2"); font-weight: 400; }
+      :root { --bg: #f2f2f0; --ink: #1d1d1b; --mute: #9a9a95; --line: #dcdcd8; --card: #ffffff; --acc: #f97029; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1600px; height: 900px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #stage { position: absolute; inset: 0; background: var(--bg); color: var(--ink); font-family: "Plex", monospace; }
+      #as { position: absolute; left: 0; right: 0; top: 136px; text-align: center; font-size: 48px; color: var(--mute); letter-spacing: 0.01em; }
+      .card { position: absolute; background: var(--card); border: 2px solid var(--line); border-radius: 20px; }
+      .cap { position: absolute; left: 0; right: 0; text-align: center; font-size: 36px; color: var(--mute); }
+
+      .big { position: absolute; top: 212px; font-size: 104px; line-height: 1.3; }
+      #n2 { left: 644px; } #arrow { left: 769px; opacity: 0; } #n5 { left: 894px; opacity: 0; }
+      .card { top: 520px; width: 232px; height: 144px; margin-left: -116px; padding: 24px 26px; }
+      .card .n { font-size: 28px; color: var(--mute); }
+      .bar { position: absolute; left: 26px; right: 26px; bottom: 30px; height: 10px; border-radius: 5px; background: #ececea; }
+      .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 5px; background: var(--acc); transform-origin: 0 50%; }
+      .tick { position: absolute; left: 75%; top: -8px; bottom: -8px; width: 2px; background: var(--mute); }
+      #capA, #capB { top: 730px; } #capB { opacity: 0; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-fps="30" data-width="1600" data-height="900">
+      <section id="stage" class="clip" data-start="0" data-duration="8" data-track-index="0" data-layout-allow-overflow="true">
+        <div id="as">a design team of</div>
+        <div class="big" id="n2">2</div><div class="big" id="arrow">→</div><div class="big" id="n5">5</div>
+        <div class="card" id="c0" style="left: 248px"><div class="n">01</div><div class="bar"><div class="fill"></div><div class="tick"></div></div></div>
+        <div class="card" id="c1" style="left: 524px"><div class="n">02</div><div class="bar"><div class="fill"></div><div class="tick"></div></div></div>
+        <div class="card" id="c2" style="left: 800px"><div class="n">03</div><div class="bar"><div class="fill"></div><div class="tick"></div></div></div>
+        <div class="card" id="c3" style="left: 1076px"><div class="n">04</div><div class="bar"><div class="fill"></div><div class="tick"></div></div></div>
+        <div class="card" id="c4" style="left: 1352px"><div class="n">05</div><div class="bar"><div class="fill"></div><div class="tick"></div></div></div>
+        <div class="cap" id="capA">1-week planning</div>
+        <div class="cap" id="capB">3-month planning</div>
+      </section>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const SHIFT = 414;       // the first two stand centred before the team grows
+      const DIGIT = 124.8;
+      tl.set("#n2", { x: DIGIT }, 0);
+      tl.set(["#c0", "#c1"], { x: SHIFT }, 0);
+      tl.set(["#c2", "#c3", "#c4"], { opacity: 0, y: 24 }, 0);
+      tl.set(".fill", { scaleX: 0 }, 0);
+
+      // 1. two designers, work piles up far past capacity (the bar runs out of the card)
+      tl.to(["#c0 .fill", "#c1 .fill"], { scaleX: 1.32, duration: 1.3, ease: "power2.in", stagger: 0.1 }, 0.3);
+
+      // 2. 2 -> 5
+      tl.to("#n2", { x: 0, duration: 0.6, ease: "expo.inOut" }, 1.9);
+      tl.fromTo("#arrow", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 2.2);
+      tl.fromTo("#n5", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 2.35);
+
+      // 3. five designers, the load spreads evenly under capacity
+      tl.to(["#c0", "#c1"], { x: 0, duration: 0.7, ease: "power3.inOut" }, 2.6);
+      tl.to(["#c2", "#c3", "#c4"], { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", stagger: 0.08 }, 3.0);
+      tl.to(".fill", { scaleX: 0.62, backgroundColor: "#1d1d1b", duration: 0.8, ease: "power3.inOut", stagger: 0.05 }, 2.6);
+
+      // 4. planning horizon grows
+      tl.to("#capA", { opacity: 0, y: -16, duration: 0.3, ease: "power2.in" }, 4.2);
+      tl.fromTo("#capB", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 4.4);
+      tl.to("#capB", { color: "#1d1d1b", duration: 0.3 }, 4.6);
+
+      // 5. back to the opening frame
+      tl.to(["#arrow", "#n5", "#capB", "#c2", "#c3", "#c4"], { opacity: 0, duration: 0.4, ease: "power2.in" }, 7.3);
+      tl.to(".fill", { scaleX: 0, duration: 0.4 }, 7.3);
+      tl.to("#n2", { x: DIGIT, duration: 0.5, ease: "expo.inOut" }, 7.4);
+      tl.to(["#c0", "#c1"], { x: SHIFT, duration: 0.5, ease: "power3.inOut" }, 7.4);
+      tl.to("#capA", { opacity: 1, y: 0, duration: 0.3 }, 7.65);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

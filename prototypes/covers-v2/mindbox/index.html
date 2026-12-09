@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1600, height=900" />
+    <title>Mindbox — cover loop</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Plex"; src: url("assets/fonts/plex.woff2") format("woff2"); font-weight: 400; }
+      :root { --bg: #f2f2f0; --ink: #1d1d1b; --mute: #9a9a95; --line: #dcdcd8; --card: #ffffff; --acc: #f97029; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1600px; height: 900px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #stage { position: absolute; inset: 0; background: var(--bg); color: var(--ink); font-family: "Plex", monospace; }
+      #as { position: absolute; left: 0; right: 0; top: 136px; text-align: center; font-size: 48px; color: var(--mute); letter-spacing: 0.01em; }
+      .card { position: absolute; background: var(--card); border: 2px solid var(--line); border-radius: 20px; }
+      .cap { position: absolute; left: 0; right: 0; text-align: center; font-size: 36px; color: var(--mute); }
+
+      #words { position: absolute; left: 0; right: 0; top: 212px; height: 150px; overflow: hidden; }
+      .word { position: absolute; left: 0; right: 0; text-align: center; font-size: 104px; line-height: 1.3; letter-spacing: -0.02em; white-space: nowrap; }
+      #wB { opacity: 0; }
+      #strike { position: absolute; left: 50%; top: 70px; width: 744px; margin-left: -372px; height: 6px; background: var(--acc); transform-origin: 0 50%; }
+      .card { top: 520px; width: 400px; height: 172px; margin-left: -200px; padding: 24px 28px; opacity: 0; }
+      .card .lab { font-size: 28px; color: var(--mute); }
+      .card .num { position: absolute; left: 28px; bottom: 20px; font-size: 64px; line-height: 1; letter-spacing: -0.02em; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="8" data-fps="30" data-width="1600" data-height="900">
+      <section id="stage" class="clip" data-start="0" data-duration="8" data-track-index="0" data-layout-allow-overflow="true">
+        <div id="as">Mindbox · a team focused on</div>
+        <div id="words" data-layout-allow-overlap="true">
+          <div class="word" id="wA" data-layout-allow-overlap="true">weekly tasks</div>
+          <div class="word" id="wB" data-layout-allow-overlap="true">product thinking</div>
+          <div id="strike"></div>
+        </div>
+        <div class="card" id="c0" style="left: 364px"><div class="lab">client churn</div><div class="num" id="v1">0</div></div>
+        <div class="card" id="c1" style="left: 800px"><div class="lab">points of CSAT</div><div class="num" id="v2">0</div></div>
+        <div class="card" id="c2" style="left: 1236px"><div class="lab">UI/UX tickets</div><div class="num" id="v3">0</div></div>
+      </section>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const counter = (id, to, fmt, at) => {
+        const o = { v: 0 };
+        const el = document.getElementById(id);
+        tl.set(o, { v: 0, onComplete: () => (el.textContent = fmt(0)) }, 0);
+        tl.to(o, { v: to, duration: 0.9, ease: "power3.out", onUpdate: () => (el.textContent = fmt(Math.round(o.v))) }, at);
+      };
+      tl.set("#strike", { scaleX: 0 }, 0);
+      tl.set(".card", { opacity: 0, y: 24 }, 0);
+
+      tl.fromTo("#strike", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.inOut" }, 0.5);
+      tl.to(["#wA", "#strike"], { yPercent: 40, opacity: 0, duration: 0.4, ease: "power2.in" }, 1.2);
+      tl.fromTo("#wB", { yPercent: -40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, 1.45);
+
+      tl.to(".card", { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", stagger: 0.1 }, 1.9);
+      [["v1", 8, (n) => `−${n}%`], ["v2", 12, (n) => `+${n}`], ["v3", 20, (n) => `−${n}%`]].forEach(([id, to, fmt], i) => {
+        const t = 2.7 + i * 1.0;
+        tl.to(`#c${i}`, { borderColor: "#f97029", duration: 0.2 }, t);
+        counter(id, to, fmt, t);
+        tl.fromTo(`#c${i}`, { y: 0 }, { y: -10, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, t);
+        if (i < 2) tl.to(`#c${i}`, { borderColor: "#dcdcd8", duration: 0.3 }, t + 0.9);
+      });
+
+      tl.to(["#wB", ".card"], { opacity: 0, duration: 0.4, ease: "power2.in" }, 7.3);
+      tl.set("#strike", { scaleX: 0 }, 7.7);
+      tl.set(".card", { borderColor: "#dcdcd8" }, 7.7);
+      tl.to(["#wA", "#strike"], { yPercent: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, 7.7);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
