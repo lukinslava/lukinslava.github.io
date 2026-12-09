@@ -92,6 +92,8 @@ tj = f'''
       tl.to(["#c0", "#c1"], {{ x: SHIFT, duration: 0.5, ease: "power3.inOut" }}, 7.4);
       tl.to("#capA", {{ opacity: 1, y: 0, duration: 0.3 }}, 7.65);
 '''
+team_css += '''
+      :root {{ --bg: #fbe6d6; }} #stage {{ transform: scale(1.06); transform-origin: 50% 50%; }}'''.replace('{{','{').replace('}}','}')
 open('/tmp/cov/team/index.html','w').write(page('2 → 5 — cover loop', team_css, tb, tj))
 
 # ---------- mindbox ----------
@@ -144,6 +146,8 @@ mj = '''
       tl.set(".card", { borderColor: "#dcdcd8" }, 7.7);
       tl.to(["#wA", "#strike"], { yPercent: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, 7.7);
 '''
+mb_css += '''
+      :root {{ --bg: #dff0e2; }} #stage {{ transform: scale(1.1); transform-origin: 50% 48%; }}'''.replace('{{','{').replace('}}','}')
 open('/tmp/cov/mindbox/index.html','w').write(page('Mindbox — cover loop', mb_css, mb, mj))
 
 # ---------- autodraw ----------
@@ -175,4 +179,6 @@ aj = '''
       tl.fromTo("#money", { scale: 1 }, { scale: 1.04, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, 5.3);
       tl.to(["#demo", "#money"], { opacity: 0, duration: 0.4, ease: "power1.in" }, 7.6);
 '''
+ad_css += '''
+      :root {{ --bg: #f6e3e8; }}'''.replace('{{','{').replace('}}','}')
 open('/tmp/cov/autodraw/index.html','w').write(page('Autodraw — cover loop', ad_css, ab, aj, ad_root))

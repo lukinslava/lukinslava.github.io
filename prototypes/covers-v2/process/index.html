@@ -7,11 +7,11 @@
     <script src="assets/vendor/gsap.min.js"></script>
     <style>
       @font-face { font-family: "Plex"; src: url("assets/fonts/plex.woff2") format("woff2"); font-weight: 400; }
-      :root { --bg: #f2f2f0; --ink: #1d1d1b; --mute: #9a9a95; --line: #dcdcd8; --card: #ffffff; --acc: #f97029; }
+      :root { --bg: #dfe9f4; --ink: #1d1d1b; --mute: #9a9a95; --line: #dcdcd8; --card: #ffffff; --acc: #f97029; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1600px; height: 900px; overflow: hidden; background: var(--bg); }
       #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
-      #stage { position: absolute; inset: 0; background: var(--bg); color: var(--ink); font-family: "Plex", monospace; }
+      #stage { position: absolute; inset: 0; transform: scale(1.06); transform-origin: 50% 46%; background: var(--bg); color: var(--ink); font-family: "Plex", monospace; }
 
       #as { position: absolute; left: 0; right: 0; top: 136px; text-align: center; font-size: 48px; color: var(--mute); letter-spacing: 0.01em; }
       #words { position: absolute; left: 0; right: 0; top: 212px; height: 150px; overflow: hidden; }
