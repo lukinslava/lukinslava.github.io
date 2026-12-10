@@ -35,4 +35,5 @@ html body a[href*="drive.google.com"] .framer-text { font-size: 14px !important;
 .back-to-cases { font: 14px/24px "IBM Plex Mono", ui-monospace, monospace !important; }
 html body p.framer-text *, html body li.framer-text * { font-size: inherit !important; line-height: inherit !important; }
 /* one centred reading column, like the homepage */
-html body [data-framer-component-type="RichTextContainer"] { max-width: 720px !important; margin-left: auto !important; margin-right: auto !important; }
+/* only on text blocks that span the page (tools/inject/case-style.js marks them), not on table cells */
+html body [data-framer-component-type="RichTextContainer"][data-cs-col] { max-width: 720px !important; margin-left: auto !important; margin-right: auto !important; }
