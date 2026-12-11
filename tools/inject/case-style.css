@@ -37,3 +37,28 @@ html body p.framer-text *, html body li.framer-text * { font-size: inherit !impo
 /* one centred reading column, like the homepage */
 /* only on text blocks that span the page (tools/inject/case-style.js marks them), not on table cells */
 html body [data-framer-component-type="RichTextContainer"][data-cs-col] { max-width: 720px !important; margin-left: auto !important; margin-right: auto !important; }
+/* tables (marked by case-style.js): same width and left edge as the text column, dense rows,
+   column titles as small grey labels */
+html body [data-cs-table] { width: 100% !important; max-width: 720px !important; margin-left: auto !important; margin-right: auto !important; gap: 0 !important; }
+html body [data-cs-table] > * { width: 100% !important; }
+html body [data-cs-thead], html body [data-cs-tr] { height: auto !important; min-height: 0 !important; padding: 14px 0 !important; gap: 32px !important; align-items: flex-start !important; }
+html body [data-cs-table] > :not([data-cs-thead]):not([data-cs-tr]) { margin: 0 !important; }
+html body [data-cs-table] [data-framer-component-type="RichTextContainer"] { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; }
+html body [data-cs-table] [data-framer-component-type="RichTextContainer"]:first-child { flex: 0 0 34% !important; }
+html body [data-cs-thead] .framer-text, html body [data-cs-thead] .framer-text * {
+  font-family: "IBM Plex Mono", ui-monospace, monospace !important; font-size: 13px !important; line-height: 1.5 !important; color: #8c8c8c !important; letter-spacing: 0.02em !important;
+}
+html body [data-cs-tr] p.framer-text { font-size: 16px !important; line-height: 1.5 !important; }
+/* numbered sub-headings ("1. Sync Points: ...") read as headings, like the other h3s */
+html body ol[data-cs-sub], html body ol[data-cs-sub] li, html body ol[data-cs-sub] li * {
+  font-family: "IBM Plex Mono", ui-monospace, monospace !important; font-size: 20px !important; line-height: 1.45 !important; letter-spacing: 0.008em !important;
+}
+html body ol[data-cs-sub] > li.framer-text { padding-inline-start: 3ch !important; }
+/* side-by-side lists (Before / After): text column width, small grey column titles */
+html body [data-cs-cols] { width: 100% !important; max-width: 720px !important; margin-left: auto !important; margin-right: auto !important; gap: 32px !important; }
+html body [data-cs-cols] > * { flex: 1 1 0 !important; min-width: 0 !important; width: auto !important; }
+html body [data-cs-cols] [data-framer-component-type="RichTextContainer"] { width: 100% !important; max-width: none !important; }
+html body [data-cs-cols] h3.framer-text, html body [data-cs-cols] h4.framer-text, html body [data-cs-cols] h3.framer-text * {
+  font-size: 13px !important; line-height: 1.5 !important; color: #8c8c8c !important; letter-spacing: 0.02em !important; text-align: left !important; --framer-text-alignment: left;
+}
+html body [data-cs-cols] p.framer-text { font-size: 16px !important; line-height: 1.5 !important; }
