@@ -9,5 +9,8 @@ document.addEventListener("click", (e) => {
   if (url.origin !== location.origin || url.pathname !== "/") return;
   e.preventDefault();
   e.stopImmediatePropagation();
-  location.href = url.href;
+  // a visitor reading in Russian (localStorage "lang", see i18n.js) goes back to the Russian homepage
+  let ru = false;
+  try { ru = localStorage.getItem("lang") === "ru"; } catch (err) {}
+  location.href = ru ? "/ru" + url.hash : url.href;
 }, true);
